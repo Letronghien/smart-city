@@ -1,0 +1,27 @@
+# NS-3 build artifacts (this project's NS-3 install lives outside the repo,
+# but ignore these in case a tree is ever built in-place)
+build/
+cmake-cache/
+*.o
+*.obj
+*.pyc
+__pycache__/
+
+# Simulation output
+results/*.csv
+results/*.xml
+*.pcap
+*.tr
+
+# OS / editor
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Local Claude Code settings (machine-specific, not shared)
+.claude/
+
+# Reference/scratch material not meant for version control
+*.tmp
+scratch_extract_*.txt
