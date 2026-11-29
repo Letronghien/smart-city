@@ -38,6 +38,17 @@ results/            CSV output lands here when run with a project-relative --csv
 setup-vm.sh          One-time NS-3 environment setup + build, run on the VM
 ```
 
+## VM prerequisites (NS-3.48)
+
+ns-3.48 requires CMake >= 3.25 and a C++23-capable compiler (GCC >= 11, 13+
+recommended). **Ubuntu 24.04 LTS** satisfies this out of the box; 22.04 does not
+(CMake 3.22). Install:
+
+```bash
+sudo apt update
+sudo apt install -y g++ cmake ninja-build python3 curl git bzip2 pkg-config
+```
+
 ## Workflow
 
 Code is authored locally (VS Code, Windows) and **built/run only on the
@@ -48,10 +59,10 @@ authoring side to the VM, so the loop is:
 2. On the VM: `git pull`.
 3. On the VM: `./setup-vm.sh` (first time, or after `src/`/`scratch/` changes)
    — this copies the modules and scenario into an independent NS-3 install at
-   `~/ns-allinone-3.40-smartcity/ns-3.40` and builds it.
+   `~/ns-3.48-smartcity` and builds it.
 4. On the VM: run scenarios, e.g.
    ```bash
-   cd ~/ns-allinone-3.40-smartcity/ns-3.40
+   cd ~/ns-3.48-smartcity
    ./ns3 run "scratch/smart-city-sim --scenario=1 --protocol=AODV --seed=1 --csvFile=results/summary.csv"
    ```
 5. Copy `results/*.csv` back for analysis (or point `--csvFile` at a shared
@@ -63,7 +74,7 @@ No PMAODV module source was found in any of the project's git repositories.
 It is prior published work of the research group and is believed to still
 exist inside an **existing** NS-3 install already on the VM (for example
 `~/ns-allinone-3.40/ns-3.40/src/pmaodv`, as opposed to the fresh
-`~/ns-allinone-3.40-smartcity` tree `setup-vm.sh` creates for this project).
+`~/ns-3.48-smartcity` tree `setup-vm.sh` creates for this project).
 
 Until it's located and copied into `src/pmaodv/` here, the placeholder module
 aborts immediately with `NS_FATAL_ERROR` on construction — this is
